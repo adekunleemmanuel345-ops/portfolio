@@ -1,0 +1,143 @@
+/* ===== 1. Design tokens: change these and the whole site updates ===== */
+:root {
+  --paper: #f3f6f4;
+  --ink: #14213d;
+  --blue: #2f4bff;
+  --yellow: #ffd84d;
+  --line: #d5dbe5;
+  --radius: 10px;
+  --heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* ===== 2. Base styles ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; } /* offset for sticky nav */
+body {
+  margin: 0;
+  font-family: var(--body);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* faint graph-paper grid made from two gradients */
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+h1, h2, h3, h4 { font-family: var(--heading); line-height: 1.15; margin: 0 0 .6em; }
+h2 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; }
+h3 { font-size: 1.4rem; margin-top: 2.2rem; }
+h4 { font-size: 1rem; margin-bottom: .4em; }
+a { color: var(--blue); }
+.status { padding: 4rem 1.5rem; text-align: center; }
+
+/* Visible keyboard focus (accessibility) */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ===== 3. Navbar ===== */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .8rem 1.5rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo { font-family: var(--heading); font-weight: 800; color: var(--ink); text-decoration: none; }
+.nav nav { display: flex; gap: 1.2rem; }
+.nav nav a { color: var(--ink); text-decoration: none; }
+.nav nav a:hover { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 6px; }
+
+/* ===== 4. Hero - the ONE orchestrated load animation ===== */
+.hero { max-width: 860px; margin: 0 auto; padding: 5rem 1.5rem 4rem; }
+.hero-avatar { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--ink); }
+.hero-title { font-size: clamp(2.4rem, 8vw, 4.6rem); font-weight: 800; margin-top: 1.2rem; }
+.typed { background: var(--yellow); padding: 0 .15em; }
+.hero-text { font-size: 1.2rem; max-width: 34em; }
+.hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.8rem; }
+
+/* Blinking caret next to the typed text */
+.caret { display: inline-block; width: 4px; height: .9em; margin-left: 4px; background: var(--blue); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Hero pieces slide up one after another (animation-delay staggers them) */
+.hero > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.hero > :nth-child(2) { animation-delay: .1s; }
+.hero > :nth-child(3) { animation-delay: .2s; }
+.hero > :nth-child(4) { animation-delay: .3s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* ===== 5. Buttons ===== */
+.btn {
+  display: inline-block; padding: .7rem 1.3rem;
+  font: 500 1rem var(--body); text-decoration: none; cursor: pointer;
+  color: var(--ink); background: #fff;
+  border: 2px solid var(--ink); border-radius: var(--radius);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); } /* "presses" down */
+.btn-primary { background: var(--blue); color: #fff; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+/* ===== 6. Sections ===== */
+.section { max-width: 960px; margin: 0 auto; padding: 4rem 1.5rem; }
+.lead { font-size: 1.15rem; max-width: 40em; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.chips li { padding: .2rem .7rem; font-size: .9rem; background: #fff; border: 1.5px solid var(--ink); border-radius: 99px; }
+
+.timeline { list-style: none; padding: 0 0 0 1.2rem; border-left: 3px solid var(--ink); }
+.timeline li { margin-bottom: 1.5rem; }
+.timeline p { margin: .2rem 0 0; }
+.timeline-year { display: block; font-size: .9rem; color: var(--blue); font-weight: 500; }
+
+/* ===== 7. Projects ===== */
+.filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filter { font: 500 .95rem var(--body); padding: .35rem 1rem; cursor: pointer; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 99px; }
+.filter.active { background: var(--ink); color: #fff; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
+.card {
+  background: #fff; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden;
+  /* start hidden; ".visible" (added by JS) plays the animation */
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .6s, transform .6s;
+}
+.card.visible { opacity: 1; transform: none; }
+.card img { width: 100%; display: block; border-bottom: 2px solid var(--ink); }
+.card-body { padding: 1rem 1.2rem 1.3rem; }
+.card-body h3 { margin-top: 0; font-size: 1.25rem; }
+.card-links { display: flex; gap: 1rem; margin-top: 1rem; font-weight: 500; }
+
+/* ===== 8. Contact form ===== */
+.form { display: grid; gap: 1rem; max-width: 520px; margin-top: 1.5rem; }
+.form label { display: grid; gap: .3rem; font-weight: 500; }
+.form input, .form textarea {
+  font: inherit; padding: .7rem; background: #fff; color: var(--ink);
+  border: 2px solid var(--ink); border-radius: var(--radius);
+}
+.form .btn { justify-self: start; }
+.form-status { margin: 0; min-height: 1.5em; }
+.form-status.ok { color: #0b7a3b; }
+.form-status.error { color: #b3261e; }
+.socials { display: flex; gap: 1.2rem; margin-top: 2rem; }
+
+.footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--line); background: var(--paper); }
+
+/* ===== 9. Mobile tweaks ===== */
+@media (max-width: 520px) {
+  .hero { padding-top: 3rem; }
+  .nav nav { gap: .8rem; font-size: .9rem; }
+}
+
+/* ===== 10. Respect users who turn off animations in their OS settings ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .card { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

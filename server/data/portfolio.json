@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "name": "Adekunle",
+    "roles": ["front-end developer", "React enthusiast", "problem solver"],
+    "tagline": "I build fast, accessible websites that people enjoy using.",
+    "bio": "I'm a developer who loves turning ideas into working products. I started with HTML and CSS, fell for JavaScript, and now build full-stack apps with React and Node.",
+    "email": "adekunledamilola758@gmail.com",
+    "location": "Remote / Anywhere",
+    "avatar": "/images/avatar.svg",
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/" }
+    ]
+  },
+  "skills": [
+    { "group": "Front-end", "items": ["React", "JavaScript", "HTML & CSS", "Accessibility"] },
+    { "group": "Back-end", "items": ["Node.js", "Express", "REST APIs", "PostgreSQL"] },
+    { "group": "Tools", "items": ["Git", "Vite", "Figma", "Jest"] }
+  ],
+  "experience": [
+    { "year": "2024 - now", "title": "Front-end Developer", "place": "Brightside Labs", "text": "Built a design system and cut page load times by 40%." },
+    { "year": "2022 - 2024", "title": "Junior Web Developer", "place": "Pixel & Co.", "text": "Shipped client sites and learned code review the friendly way." },
+    { "year": "2021", "title": "Self-taught", "place": "Online courses", "text": "Completed 12 projects while learning to code." }
+  ],
+  "projects": [
+    { "id": 1, "title": "TaskTide", "description": "A drag-and-drop task board with offline support.", "image": "/images/project-1.svg", "tags": ["React", "Node"], "live": "https://example.com", "repo": "https://github.com/" },
+    { "id": 2, "title": "Weatherly", "description": "A weather dashboard with 7-day forecasts and charts.", "image": "/images/project-2.svg", "tags": ["React", "API"], "live": "https://example.com", "repo": "https://github.com/" },
+    { "id": 3, "title": "ShelfLife", "description": "A reading tracker with a small Express + JSON backend.", "image": "/images/project-3.svg", "tags": ["Node", "API"], "live": "https://example.com", "repo": "https://github.com/" }
+  ]
+}
+
